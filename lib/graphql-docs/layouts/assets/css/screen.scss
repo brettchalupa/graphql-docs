@@ -47,6 +47,29 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-primary);
 }
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  padding: 10px 14px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border: 2px solid var(--text-primary);
+  border-radius: 4px;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+#content {
+  scroll-margin-top: 100px;
+}
+@media screen and (max-width: 560px) {
+  #content {
+    scroll-margin-top: 40px;
+  }
+}
 h1,
 h2,
 h3,
