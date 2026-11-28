@@ -15,6 +15,14 @@ class RendererTest < Minitest::Test
     assert_match %r{<title>R2D2</title>}, contents
   end
 
+  def test_rendered_page_has_keyboard_skip_link_and_main_landmark
+    contents = @renderer.render("R2D2", type: "Droid", name: "R2D2")
+
+    assert_match %r{<body>\s*<a class="skip-link" href="#content">Skip to content</a>}, contents
+    assert_match %r{<main id="content" tabindex="-1">}, contents
+    assert_match %r{</main>}, contents
+  end
+
   def test_that_renderer_passes_all_options_to_template
     # Test that renderer passes all options to template, not just specific keys
     custom_options = GraphQLDocs::Configuration::GRAPHQLDOCS_DEFAULTS.merge({
