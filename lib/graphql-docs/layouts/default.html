@@ -151,6 +151,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
 
     <div id="wrap">
       <div id="header">
@@ -158,11 +159,11 @@
       <div id="sidebar">
         <%= include.('sidebar.html') %>
       </div>
-      <div id="content">
+      <main id="content" tabindex="-1">
 
         <%= contents %>
 
-      </div>
+      </main>
 
       <!-- mobile only -->
       <div id="mobile-header">
