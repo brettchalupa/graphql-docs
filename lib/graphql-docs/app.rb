@@ -275,9 +275,22 @@ module GraphQLDocs
 
     def generate_landing_page(page_type)
       landing_page_var = instance_variable_get("@#{page_type}_landing_page")
-      return nil if landing_page_var.nil?
+      return nil if landing_page_var.nil? || landing_page_collection(page_type).empty?
 
       render_content(landing_page_var, type_category: "static", type_name: page_type.to_s)
+    end
+
+    def landing_page_collection(page_type)
+      case page_type
+      when :object then graphql_object_types
+      when :interface then graphql_interface_types
+      when :enum then graphql_enum_types
+      when :union then graphql_union_types
+      when :input_object then graphql_input_object_types
+      when :scalar then graphql_scalar_types
+      when :directive then graphql_directive_types
+      else []
+      end
     end
 
     def generate_page_for_type(type, name)
