@@ -90,6 +90,25 @@ class GeneratorTest < Minitest::Test
     refute File.exist? File.join(@output_dir, "assets", "style.css")
   end
 
+  def test_that_empty_categories_do_not_get_landing_pages_or_sidebar_sections
+    options = deep_copy(GraphQLDocs::Configuration::GRAPHQLDOCS_DEFAULTS)
+    options[:output_dir] = @output_dir
+    options[:delete_output] = true
+
+    GraphQLDocs::Generator.new(@tiny_results, options).generate
+
+    %w[mutation interface enum union input_object].each do |category|
+      refute File.exist?(File.join(@output_dir, category, "index.html")), "generated empty #{category} landing page"
+    end
+
+    contents = File.read(File.join(@output_dir, "object", "codeofconduct", "index.html"))
+    refute_includes contents, ">Mutations<"
+    refute_includes contents, ">Interfaces<"
+    refute_includes contents, ">Enums<"
+    refute_includes contents, ">Unions<"
+    refute_includes contents, ">Input Objects<"
+  end
+
   def test_that_setting_base_url_works
     options = deep_copy(GraphQLDocs::Configuration::GRAPHQLDOCS_DEFAULTS)
     options[:output_dir] = @output_dir
