@@ -105,7 +105,7 @@ class RendererTest < Minitest::Test
 
     # Commonmarker 2.x generates anchor tags with IDs inside the heading
     assert_match(/id="my-header"/, html)
-    assert_match(/My Header<\/h1>/, html)
+    assert_match(/My Header<a href="#my-header"[^>]*class="anchor"[^>]*><\/a><\/h1>/, html)
   end
 
   def test_that_code_blocks_preserve_content
