@@ -102,23 +102,23 @@ module GraphQLDocs
 
       write_file("static", "index", @graphql_index_landing_page, trim: false) unless @graphql_index_landing_page.nil?
 
-      write_file("static", "object", @graphql_object_landing_page, trim: false) unless @graphql_object_landing_page.nil?
+      write_file("static", "object", @graphql_object_landing_page, trim: false) if @graphql_object_landing_page && graphql_object_types.any?
 
       write_file("operation", "query", @graphql_query_landing_page, trim: false) if !@graphql_query_landing_page.nil? && !has_query
 
-      write_file("operation", "mutation", @graphql_mutation_landing_page, trim: false) unless @graphql_mutation_landing_page.nil?
+      write_file("operation", "mutation", @graphql_mutation_landing_page, trim: false) if @graphql_mutation_landing_page && graphql_mutation_types.any?
 
-      write_file("static", "interface", @graphql_interface_landing_page, trim: false) unless @graphql_interface_landing_page.nil?
+      write_file("static", "interface", @graphql_interface_landing_page, trim: false) if @graphql_interface_landing_page && graphql_interface_types.any?
 
-      write_file("static", "enum", @graphql_enum_landing_page, trim: false) unless @graphql_enum_landing_page.nil?
+      write_file("static", "enum", @graphql_enum_landing_page, trim: false) if @graphql_enum_landing_page && graphql_enum_types.any?
 
-      write_file("static", "union", @graphql_union_landing_page, trim: false) unless @graphql_union_landing_page.nil?
+      write_file("static", "union", @graphql_union_landing_page, trim: false) if @graphql_union_landing_page && graphql_union_types.any?
 
-      write_file("static", "input_object", @graphql_input_object_landing_page, trim: false) unless @graphql_input_object_landing_page.nil?
+      write_file("static", "input_object", @graphql_input_object_landing_page, trim: false) if @graphql_input_object_landing_page && graphql_input_object_types.any?
 
-      write_file("static", "scalar", @graphql_scalar_landing_page, trim: false) unless @graphql_scalar_landing_page.nil?
+      write_file("static", "scalar", @graphql_scalar_landing_page, trim: false) if @graphql_scalar_landing_page && graphql_scalar_types.any?
 
-      write_file("static", "directive", @graphql_directive_landing_page, trim: false) unless @graphql_directive_landing_page.nil?
+      write_file("static", "directive", @graphql_directive_landing_page, trim: false) if @graphql_directive_landing_page && graphql_directive_types.any?
 
       if @options[:use_default_styles]
         assets_dir = File.join(File.dirname(__FILE__), "layouts", "assets")
