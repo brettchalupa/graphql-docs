@@ -55,6 +55,18 @@ class AppTest < Minitest::Test
     assert_includes last_response.body, "404"
   end
 
+  def test_empty_category_landing_page_is_not_served
+    tiny_app = GraphQLDocs::App.new(
+      schema: File.read(File.join(__dir__, "fixtures", "tiny-schema.graphql")),
+      options: {cache: false}
+    )
+
+    response = tiny_app.call(Rack::MockRequest.env_for("/union"))
+
+    assert_equal 404, response[0]
+    assert_includes response[2].join, "Landing page not found"
+  end
+
   def test_caching_enabled
     cached_app = GraphQLDocs::App.new(
       schema: File.read(File.join(__dir__, "fixtures", "tiny-schema.graphql")),
