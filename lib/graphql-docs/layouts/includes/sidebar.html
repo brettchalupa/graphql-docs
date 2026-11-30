@@ -9,25 +9,33 @@
     <ul class="menu-root">
       <li>
         <a href="<%= base_url && !base_url.empty? ? base_url : '/' %>">GraphQL Reference</a>
+      </li>
     </ul>
   </li>
 
+  <% if graphql_operation_types.().any? %>
   <li>
     <p>Operations</p>
     <ul class="menu-root">
+      <% if graphql_root_types.()["query"] %>
       <li>
         <a href="<%= base_url %>/operation/query/" class="sidebar-link<% if title == "Query" %> current<% end %>">
           Query
         </a>
       </li>
+      <% end %>
+      <% if graphql_root_types.()["mutation"] %>
       <li>
         <a href="<%= base_url %>/operation/mutation/" class="sidebar-link<% if title == "Mutation" %> current<% end %>">
           Mutation
         </a>
       </li>
+      <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_query_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/operation/query">Queries</a></p>
     <ul class="menu-root">
@@ -41,7 +49,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_mutation_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/operation/mutation">Mutations</a></p>
     <ul class="menu-root">
@@ -55,7 +65,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_object_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/object">Objects</a></p>
     <ul class="menu-root">
@@ -69,7 +81,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_interface_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/interface">Interfaces</a></p>
     <ul class="menu-root">
@@ -83,7 +97,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_enum_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/enum">Enums</a></p>
     <ul class="menu-root">
@@ -97,7 +113,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_union_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/union">Unions</a></p>
     <ul class="menu-root">
@@ -111,7 +129,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_input_object_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/input_object">Input Objects</a></p>
     <ul class="menu-root">
@@ -125,7 +145,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_scalar_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/scalar">Scalars</a></p>
     <ul class="menu-root">
@@ -139,7 +161,9 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 
+  <% if graphql_directive_types.().any? %>
   <li>
     <p><a href="<%= base_url %>/directive">Directives</a></p>
     <ul class="menu-root">
@@ -153,4 +177,5 @@
       <% end %>
     </ul>
   </li>
+  <% end %>
 </ul>
