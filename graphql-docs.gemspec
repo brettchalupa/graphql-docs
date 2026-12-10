@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.name = "graphql-docs"
   spec.version = GraphQLDocs::VERSION
   spec.authors = ["Brett Chalupa", "Garen Torikian"]
-  spec.email = ["brettchalupa@gmail.com"]
+  spec.email = ["git@brettcodes.com"]
 
   spec.summary = "Easily generate beautiful documentation from your GraphQL schema."
   spec.description = <<-EOF
@@ -21,7 +21,6 @@ Gem::Specification.new do |spec|
   spec.homepage = "https://github.com/brettchalupa/graphql-docs"
   spec.license = "MIT"
   spec.metadata = {
-    "homepage_uri" => "https://graphql-docs.bcodes.me",
     "bug_tracker_uri" => "https://github.com/brettchalupa/graphql-docs/issues",
     "changelog_uri" => "https://github.com/brettchalupa/graphql-docs/blob/main/CHANGELOG.md",
     "wiki_uri" => "https://github.com/brettchalupa/graphql-docs/wiki",
