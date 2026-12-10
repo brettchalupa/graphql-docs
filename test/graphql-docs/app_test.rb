@@ -43,10 +43,61 @@ class AppTest < Minitest::Test
     assert_includes last_response.body, "body"
   end
 
+  def test_assets_bundled_static_file
+    get "/assets/images/menu.png"
+    assert last_response.ok?
+    assert_equal "image/png", last_response.content_type
+    refute_empty last_response.body
+  end
+
+  def test_assets_missing_file_returns_404
+    get "/assets/does-not-exist.css"
+    assert_equal 404, last_response.status
+    assert_equal "Asset not found", last_response.body
+  end
+
+  def test_assets_directory_returns_404
+    get "/assets/images"
+    assert_equal 404, last_response.status
+    assert_equal "Asset not found", last_response.body
+  end
+
+  def test_assets_blocks_path_traversal
+    traversal_paths = [
+      "/assets/../../app.rb",
+      "/assets/images/../../../app.rb",
+      "/assets/../../../../../../../../../../etc/passwd",
+      "/assets//etc/passwd",
+      "/assets/images/menu.png\0.css",
+      "/assets/~root",
+      "/assets/~nonexistent_user_xyz"
+    ]
+
+    traversal_paths.each do |path|
+      env = Rack::MockRequest.env_for("/")
+      env["PATH_INFO"] = path
+      status, _headers, body = app.call(env)
+
+      assert_equal 404, status, "Expected 404 for traversal path: #{path.inspect}"
+      assert_equal ["Asset not found"], body
+    end
+  end
+
   def test_404_for_missing_type
     get "/object/nonexistent"
     assert_equal 404, last_response.status
     assert_includes last_response.body, "not found"
+  end
+
+  def test_404_for_missing_type_escapes_html
+    env = Rack::MockRequest.env_for("/")
+    env["PATH_INFO"] = "/object/<script>alert(1)</script>"
+    status, _headers, body = app.call(env)
+    response_body = body.join
+
+    assert_equal 404, status
+    refute_includes response_body, "<script>"
+    assert_includes response_body, "&lt;script&gt;alert(1)&lt;/script&gt;"
   end
 
   def test_404_for_invalid_path

@@ -250,7 +250,7 @@ module GraphQLDocs
         generate_page_for_type(type, name)
       end
 
-      return [404, {"content-type" => "text/html"}, ["#{type.capitalize} '#{name}' not found"]] if content.nil?
+      return [404, {"content-type" => "text/html"}, ["#{type.capitalize} '#{Rack::Utils.escape_html(name)}' not found"]] if content.nil?
 
       [200, {"content-type" => "text/html; charset=utf-8"}, [content]]
     end
@@ -261,16 +261,26 @@ module GraphQLDocs
         return [200, {"content-type" => "text/css; charset=utf-8"}, [@compiled_css]]
       end
 
-      # Serve static assets from layouts/assets directory
-      asset_file = File.join(File.dirname(__FILE__), "layouts", "assets", asset_path)
-
-      if File.exist?(asset_file) && File.file?(asset_file)
-        content = File.read(asset_file)
-        content_type = mime_type_for(asset_path)
-        [200, {"content-type" => content_type}, [content]]
-      else
-        [404, {"content-type" => "text/plain"}, ["Asset not found"]]
+      if asset_path.include?("\0") || asset_path.start_with?("/")
+        return [404, {"content-type" => "text/plain"}, ["Asset not found"]]
       end
+
+      # Serve static assets from layouts/assets directory
+      assets_dir = File.realpath(File.join(File.dirname(__FILE__), "layouts", "assets"))
+      asset_file = File.expand_path(File.join(assets_dir, asset_path))
+
+      if asset_file.start_with?(assets_dir + File::SEPARATOR) && File.file?(asset_file)
+        resolved_file = File.realpath(asset_file)
+        if resolved_file.start_with?(assets_dir + File::SEPARATOR)
+          content = File.binread(resolved_file)
+          content_type = mime_type_for(asset_path)
+          return [200, {"content-type" => content_type}, [content]]
+        end
+      end
+
+      [404, {"content-type" => "text/plain"}, ["Asset not found"]]
+    rescue Errno::ENOENT, Errno::EACCES, ArgumentError
+      [404, {"content-type" => "text/plain"}, ["Asset not found"]]
     end
 
     def generate_landing_page(page_type)
