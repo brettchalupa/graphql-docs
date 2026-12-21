@@ -2,5 +2,5 @@
 
 module GraphQLDocs
   # Current version of the GraphQLDocs gem
-  VERSION = "6.0.0"
+  VERSION = "6.0.1"
 end

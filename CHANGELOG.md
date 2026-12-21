@@ -4,6 +4,12 @@ A concise overview of the public-facing changes to the gem from version to versi
 
 ## Unreleased
 
+## v6.0.1 - 2026-12-21
+
+### Fixes
+
+- Security: Prevent path traversal in asset serving when using as a Rack app; reported by Zachariah Mithani (AploSec)
+
 ## v6.0.0 - 2026-01-22
 
 ### Features
