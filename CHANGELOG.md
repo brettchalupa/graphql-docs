@@ -8,7 +8,7 @@ A concise overview of the public-facing changes to the gem from version to versi
 
 ### Fixes
 
-- Security: Prevent path traversal in asset serving when using as a Rack app; reported by Zachariah Mithani (AploSec)
+- Security: Prevent path traversal in asset serving when using as a Rack app; reported by Zachariah Mithani (AploSec); [GitHub Security Advisory - GHSA-756g-6v8q-6gj7](https://github.com/brettchalupa/graphql-docs/security/advisories/GHSA-756g-6v8q-6gj7)
 
 ## v6.0.0 - 2026-01-22
 
